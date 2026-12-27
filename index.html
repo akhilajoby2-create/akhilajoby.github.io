@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akhila Joby | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <div class="photo"><span>AJ</span><img src="photo.jpeg" alt="Akhila Joby" onerror="this.remove()"></div>
+  <h1>Akhila Joby</h1>
+  <div class="roles">
+  <span>Aspiring Web Developer</span>
+  <span>Robotics & IoT Trainee</span>
+  <span>Python Learner</span>
+</div>
+  <p>BCA student specialising in Artificial Intelligence</p>
+  <p class="typing" id="typing">Exploring AI, robotics and programming</p>
+  <div class="buttons">
+    <a class="btn main" href="#projects">View my projects</a>
+    <a class="btn" href="#contact">Contact me</a>
+    <a class="btn" href="resume.pdf" download="Akhila-Joby-resume.pdf">Download resume</a>
+  </div>
+  <nav>
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</aside>
+<main>
+  <section id="about">
+    <h2>About me</h2>
+    <p>I’m a Bachelor of Computer Applications student specialising in Artificial Intelligence, with a strong interest in programming, robotics and emerging technologies. I enjoy learning through practical projects.</p>
+    <p>I’m working towards a junior software or backend web developer role, and I’m open to suitable part-time opportunities while I study.</p>
+  </section>
+
+  <section id="skills">
+  <h2>Skills I'm building</h2>
+  <article>
+    <h3>💻 Programming and Data</h3>
+    <div class="chips"><span>Python</span><span>SQL</span><span>Excel</span><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span class="learning">SQLite</span><span>Data Structures</span><span>OOP in Python</span></div>
+  </article>
+  <article>
+    <h3>🌐 Web</h3>
+    <div class="chips"><span>HTML</span><span>CSS</span><span class="learning">JavaScript</span><span class="learning">Node.js</span>
+    <span class="learning">Flexbox</span><span class="learning">CSS Grid</span><span class="learning">CSS Animations</span><span class="learning">JSON</span></div>
+  </article>
+  <article>
+    <h3>🤖 Robotics and Embedded</h3>
+    <div class="chips"><span>Arduino</span><span>ESP32</span><span>Sensors</span><span>Robot assembly</span><span>Troubleshooting</span></div>
+  </article>
+  <article>
+    <h3>🔭 Areas I've Explored</h3>
+    <ul class="areas">
+      <li>Industrial Automation</li>
+      <li>3D Printing</li>
+      <li>Drone Technology</li>
+      <li>Internet of Things (IoT)</li>
+      <li>Computer Vision</li>
+      <li>Embedded Systems</li>
+      <li>Robotics Prototyping</li>
+    </ul>
+  </article>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+<article tabindex="0" class="wide">
+  <h3>WhatsApp auto-reply and reminder bot</h3>
+  <div class="gallery">
+    <img class="shot" src="whatsapp.jpeg" alt="Bot replying on WhatsApp">
+    <img class="shot" src="code1.jpeg" alt="Bot code, part 1">
+    <img class="shot" src="code2.jpeg" alt="Bot code, part 2">
+  </div>
+  <p>A Node.js learning project that replies to keywords, sends reminders and saves pending reminders in a JSON file. I built it with AI help, using the unofficial whatsapp-web.js library.</p>
+</article>
+ <article tabindex="0">
+  <h3>Hiwonder MaxArm robotic arm</h3>
+  <div class="pair">
+    <img class="shot" src="maxarm1.jpeg" alt="MaxArm robotic arm, first view">
+    <img class="shot" src="maxarm2.jpeg" alt="MaxArm robotic arm, second view">
+  </div>
+  <p>I assembled a working MaxArm robotic arm in my robotics course.</p>
+</article>
+</section>
+
+  <section id="contact">
+    <h2>Contact me</h2>
+    <p class="soft">I’m open to suitable part-time opportunities. Get in touch.</p>
+    <div id="links">
+      <a class="btn main" href="mailto:akhilajoby2@gmail.com">akhilajoby2@gmail.com</a>
+      <a class="btn" href="tel:+918921901538">+91 8921901538</a>
+      <a class="btn" href="https://www.linkedin.com/in/akhilajoby-0b76003a0">LinkedIn profile</a>
+    </div>
+  </section>
+</main>
+
+<script>
+// Typing effect: edit these lines
+const lines = ['Exploring AI, robotics and programming', 'Learning today, building tomorrow'];
+const box = document.getElementById('typing');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let line = 0, count = 0, step = 1;
+function type() {
+  box.textContent = lines[line].slice(0, count);
+  let wait = step > 0 ? 70 : 30;
+  if (count === lines[line].length && step > 0) { step = -1; wait = 1800; }
+  else if (count === 0 && step < 0) { step = 1; line = (line + 1) % lines.length; }
+  count += step;
+  setTimeout(type, wait);
+}
+if (!calm) type();
+
+// Sections appear as you scroll
+if (!calm && 'IntersectionObserver' in window) {
+  const watcher = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('show');
+  }), { threshold: 0.05 });
+  document.querySelectorAll('section').forEach(sec => { sec.classList.add('hide'); watcher.observe(sec); });
+}
+</script>
+</body>
+</html>
